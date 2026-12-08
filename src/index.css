@@ -1,0 +1,19 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-[#0b1026] text-slate-100 min-h-screen;}
+@layer components{.panel{@apply rounded-2xl border border-white/10 bg-white/5 p-5;}
+.btn{@apply rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 font-semibold disabled:opacity-40;}
+.opt{@apply w-full rounded-lg border border-white/15 p-3 text-left hover:border-violet-400;}}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0,#2a1463,#080b1c 45%,#030308) fixed}
+.hero{position:relative;font-weight:900;font-size:clamp(2.4rem,9vw,6.5rem);line-height:.95;letter-spacing:-.04em;transform:translateY(calc(var(--s,0)*-60px));animation:enter .9s both}
+.scene{position:absolute;width:min(70vw,430px);aspect-ratio:1;perspective:800px;opacity:.55;transform:translateY(calc(var(--s,0)*90px)) rotate(calc(var(--s,0)*90deg))}
+.orb{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c4b5fd,#6d28d9 45%,#0b1026 75%);box-shadow:0 0 90px #7c3aed}
+.ring{position:absolute;inset:5%;border:1px solid #818cf8;border-radius:50%;animation:spin 14s linear infinite}
+.card3d{position:absolute;padding:.8rem 1.1rem;border:1px solid #ffffff30;border-radius:12px;background:#ffffff12;backdrop-filter:blur(8px);animation:float 6s ease-in-out infinite}
+.dot{position:absolute;width:3px;height:3px;border-radius:50%;background:#a5b4fc;animation:float 7s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(32px);transition:.7s}.reveal.on{opacity:1;transform:none}
+.page{animation:enter .35s both}
+@keyframes enter{from{opacity:0;translate:0 20px}}
+@keyframes float{50%{translate:0 -18px}}
+@keyframes spin{from{transform:rotateZ(var(--a)) rotateX(70deg) rotateZ(0)}to{transform:rotateZ(var(--a)) rotateX(70deg) rotateZ(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero,.scene{transform:none}}
